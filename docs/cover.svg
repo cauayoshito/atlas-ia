@@ -42,7 +42,7 @@
   <text x="186" y="156" font-size="21" fill="#9b9bc0">Adoção de Inteligência Artificial no cotidiano · Brasil 2022–2026</text>
 
   <!-- description -->
-  <text x="80" y="232" font-size="18" fill="#cfcdf0">Dashboard de dados de uma pesquisa de campo (n=50, Salvador/BA)</text>
+  <text x="80" y="232" font-size="18" fill="#cfcdf0">Dashboard de dados de uma pesquisa de campo (n=65, Salvador/BA)</text>
   <text x="80" y="260" font-size="18" fill="#cfcdf0">construído com Next.js 14, Supabase e Recharts.</text>
 
   <!-- tech tags -->

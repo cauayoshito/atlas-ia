@@ -120,7 +120,7 @@ export const IMPACT_COLORS: Record<ImpactScore, string> = {
 // ============================================================
 
 export const SURVEY_META = {
-  total: 50,
+  total: 65,
   location: "Salvador, BA",
   periodStart: "2022-11",
   periodEnd: "2026-04",

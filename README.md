@@ -35,7 +35,7 @@ Pesquisa de campo · Brasil · Salvador/BA · 2022–2026</p>
 
 ## ✨ Sobre o projeto
 
-**Atlas IA** transforma os dados de uma pesquisa de campo sobre adoção de IA — **50 respondentes** de Salvador/BA — em um **dashboard interativo e profissional**, que cruza frequência de uso, impacto na produtividade, confiança, setores em crescimento e as principais preocupações das pessoas.
+**Atlas IA** transforma os dados de uma pesquisa de campo sobre adoção de IA — **65 respondentes** de Salvador/BA — em um **dashboard interativo e profissional**, que cruza frequência de uso, impacto na produtividade, confiança, setores em crescimento e as principais preocupações das pessoas.
 
 Mais do que gráficos, o projeto conta uma **narrativa temporal**: a "onda" da IA de nov/2022 a abr/2026, ancorada nos grandes marcos do período — de texto e imagem a código aberto, vídeo, raciocínio, modelos de baixo custo e agentes autônomos.
 
@@ -106,7 +106,7 @@ components/  ui · layout · charts · kpi · tables
 services/    survey.service.ts · waves.service.ts   ← toda agregação aqui
 lib/         constants.ts · format.ts · utils.ts · supabase/
 types/       atlas.ts (domínio) · database.ts (Supabase)
-supabase/migrations/   001_survey · 002_waves · 003_events_expand
+supabase/migrations/   001_survey · 002_waves · 003_events_expand · 004_survey_extra
 ```
 
 ---
@@ -115,7 +115,7 @@ supabase/migrations/   001_survey · 002_waves · 003_events_expand
 
 | Tabela | Conteúdo |
 | --- | --- |
-| `survey_respondents` | 50 respostas da pesquisa (faixa etária, frequência, impacto, setor, confiança, preocupação…) |
+| `survey_respondents` | 65 respostas da pesquisa (faixa etária, frequência, impacto, setor, confiança, preocupação…) |
 | `waves` | 42 meses de interesse relativo (0–100) divididos em 4 fases |
 | `wave_events` | marcos da IA com `category` e `is_primary` (marco que abre cada fase) |
 
@@ -141,6 +141,7 @@ cp .env.local.example .env.local
 #    supabase/migrations/001_survey.sql
 #    supabase/migrations/002_waves.sql
 #    supabase/migrations/003_events_expand.sql
+#    supabase/migrations/004_survey_extra.sql
 
 # 5. rodar
 npm run dev          # http://localhost:3000

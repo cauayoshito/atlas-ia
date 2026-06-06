@@ -83,8 +83,10 @@ export default async function FrequenciaPage() {
         <Separator className="mb-4" />
         <div className="space-y-4">
           {cross.map((c) => (
-            <div key={c.frequency} className="flex items-center gap-4">
-              <span className="w-44 shrink-0 text-xs text-muted">{c.label}</span>
+            <div key={c.frequency} className="flex items-center gap-2 sm:gap-4">
+              <span className="w-24 shrink-0 truncate text-xs text-muted sm:w-44 sm:whitespace-normal">
+                {c.label}
+              </span>
               <div className="h-3 flex-1 overflow-hidden rounded-full bg-surface2">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-violet-700 to-violet-500"

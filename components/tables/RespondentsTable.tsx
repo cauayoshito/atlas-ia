@@ -116,8 +116,8 @@ export function RespondentsTable({ data }: RespondentsTableProps) {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-xl border border-border">
-        <table className="w-full text-sm">
+      <div className="overflow-x-auto rounded-xl border border-border">
+        <table className="w-full min-w-[600px] text-sm">
           <thead className="bg-surface2 text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 text-left font-medium">Nome</th>
