@@ -50,10 +50,7 @@ export function RespondentsTable({ data }: RespondentsTableProps) {
         (age === ALL || r.ageBracket === age) &&
         (freq === ALL || r.frequency === freq) &&
         (sector === ALL || r.growthSector === sector) &&
-        (q === "" ||
-          r.name.toLowerCase().includes(q) ||
-          r.occupation.toLowerCase().includes(q) ||
-          r.location.toLowerCase().includes(q))
+        (q === "" || r.respondentCode.toLowerCase().includes(q))
     );
   }, [data, query, age, freq, sector]);
 
@@ -76,7 +73,7 @@ export function RespondentsTable({ data }: RespondentsTableProps) {
       {/* Search + filters */}
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-1 flex-col gap-1 text-xs text-muted">
-          Buscar
+          Buscar por código
           <div className="relative">
             <Search
               size={14}
@@ -89,7 +86,7 @@ export function RespondentsTable({ data }: RespondentsTableProps) {
                 setQuery(e.target.value);
                 setPage(0);
               }}
-              placeholder="Nome, profissão ou cidade…"
+              placeholder="Código, ex.: R012"
               className="h-9 w-full min-w-[180px] rounded-lg border border-border bg-surface pl-8 pr-3 text-sm text-text outline-none transition-colors placeholder:text-muted/60 focus:border-violet-600"
             />
           </div>
@@ -120,7 +117,7 @@ export function RespondentsTable({ data }: RespondentsTableProps) {
         <table className="w-full min-w-[600px] text-sm">
           <thead className="bg-surface2 text-xs uppercase tracking-wide text-muted">
             <tr>
-              <th className="px-4 py-3 text-left font-medium">Nome</th>
+              <th className="px-4 py-3 text-left font-medium">Código</th>
               <th className="px-4 py-3 text-left font-medium">Faixa etária</th>
               <th className="px-4 py-3 text-left font-medium">Frequência</th>
               <th className="px-4 py-3 text-center font-medium">Impacto</th>
@@ -130,7 +127,7 @@ export function RespondentsTable({ data }: RespondentsTableProps) {
           <tbody className="divide-y divide-border">
             {rows.map((r) => (
               <tr key={r.id} className="bg-surface hover:bg-surface2/50">
-                <td className="px-4 py-3 text-text">{r.name}</td>
+                <td className="px-4 py-3 font-mono text-text">{r.respondentCode}</td>
                 <td className="px-4 py-3">
                   <Badge variant="age">
                     {AGE_LABELS[r.ageBracket as AgeBracket] ?? r.ageBracket}

@@ -28,14 +28,17 @@ import {
 // Row mapping (snake_case DB -> camelCase domain)
 // ------------------------------------------------------------
 
+// Colunas lidas explicitamente (nunca `select *`). A lista só contém
+// campos sem identificação direta e existe tanto no schema antigo quanto
+// no anonimizado (migration 005), então o app não expõe nomes mesmo que
+// rode antes da migration ser aplicada.
+const SURVEY_COLUMNS =
+  "id, age_bracket, gender, start_year, first_tool, frequency, environments, tools, productivity_impact, growth_sector, trust, main_concern";
+
 interface SurveyRow {
   id: number;
-  submitted_at: string | null;
-  name: string;
   age_bracket: string;
   gender: string;
-  occupation: string | null;
-  location: string | null;
   start_year: number;
   first_tool: string | null;
   frequency: string;
@@ -47,15 +50,17 @@ interface SurveyRow {
   main_concern: string | null;
 }
 
+/** Mesmo formato da coluna gerada `respondent_code` no banco: R001, R002… */
+export function toRespondentCode(id: number): string {
+  return `R${String(id).padStart(3, "0")}`;
+}
+
 function mapRow(r: SurveyRow): SurveyRespondent {
   return {
     id: r.id,
-    submittedAt: r.submitted_at ?? "",
-    name: r.name,
+    respondentCode: toRespondentCode(r.id),
     ageBracket: r.age_bracket as AgeBracket,
     gender: r.gender as Gender,
-    occupation: r.occupation ?? "",
-    location: r.location ?? "",
     startYear: r.start_year,
     firstTool: r.first_tool ?? "",
     frequency: r.frequency as UsageFrequency,
@@ -72,7 +77,7 @@ async function fetchAll(): Promise<SurveyRespondent[]> {
   const supabase = createClient();
   const { data, error } = await supabase
     .from("survey_respondents")
-    .select("*")
+    .select(SURVEY_COLUMNS)
     .order("id", { ascending: true });
 
   if (error) throw new Error(`survey.service: ${error.message}`);
@@ -109,7 +114,7 @@ export async function getTotalRespondents(): Promise<number> {
   const supabase = createClient();
   const { count, error } = await supabase
     .from("survey_respondents")
-    .select("*", { count: "exact", head: true });
+    .select("id", { count: "exact", head: true });
   if (error) throw new Error(`survey.service: ${error.message}`);
   return count ?? 0;
 }
@@ -334,7 +339,7 @@ export async function getConcernAnalysis(): Promise<ConcernAnalysis> {
     const category = classifyConcern(r.mainConcern);
     counts.set(category, (counts.get(category) ?? 0) + 1);
     const list = byCategory.get(category) ?? [];
-    list.push({ id: r.id, name: r.name, text: r.mainConcern, category });
+    list.push({ id: r.id, text: r.mainConcern, category });
     byCategory.set(category, list);
   }
 

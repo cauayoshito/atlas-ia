@@ -93,7 +93,7 @@ export default async function PreocupacoesPage() {
             >
               <p className="text-sm italic text-text">“{q.text}”</p>
               <p className="mt-2 text-xs text-muted">
-                — {q.name} · {q.category}
+                — respondente anônimo · {q.category}
               </p>
             </div>
           ))}
