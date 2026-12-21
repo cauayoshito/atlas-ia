@@ -1,0 +1,7 @@
+concern_category_id,concern_category,sort_order
+1,Emprego / Substituição,1
+2,Qualidade da informação,2
+3,Privacidade / Dados,3
+4,Dependência,4
+5,Outros,5
+6,Sem resposta,6

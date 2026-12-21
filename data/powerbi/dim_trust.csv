@@ -1,0 +1,5 @@
+trust_id,trust,trust_score
+1,"Sim, totalmente",3
+2,"Parcialmente, depende do contexto",2
+3,Ainda não confio,1
+4,Não confio,0

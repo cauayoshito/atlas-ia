@@ -1,0 +1,7 @@
+age_bracket_id,age_bracket,sort_order
+1,Menos de 18 anos,1
+2,18 a 24 anos,2
+3,25 a 34 anos,3
+4,35 a 44 anos,4
+5,45 a 54 anos,5
+6,55 anos ou mais,6

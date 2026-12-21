@@ -31,7 +31,7 @@ export default async function PesquisaPage() {
         <KpiCard
           label="Respondentes"
           value={String(total)}
-          hint="Salvador, BA"
+          hint="amostra por conveniência"
           icon={Users}
           accent="violet"
         />
@@ -81,6 +81,9 @@ export default async function PesquisaPage() {
           <h3 className="text-sm font-medium text-text">
             Respondentes da pesquisa
           </h3>
+          <span className="ml-auto text-xs text-muted">
+            identificados só por código anônimo
+          </span>
         </div>
         <RespondentsTable data={respondents} />
       </Card>

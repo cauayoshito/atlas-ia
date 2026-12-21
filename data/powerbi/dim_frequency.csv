@@ -1,0 +1,6 @@
+frequency_id,frequency,sort_order,is_daily
+1,Várias vezes ao dia,1,true
+2,Uma vez por dia,2,true
+3,Algumas vezes por semana,3,false
+4,Algumas vezes por mês,4,false
+5,Raramente,5,false

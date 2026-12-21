@@ -1,0 +1,10 @@
+tool_id,tool,tool_short
+1,ChatGPT / Claude / Gemini (chatbots de linguagem),Chatbots de linguagem
+2,"Assistentes de voz (Siri, Alexa, Google Assistente)",Assistentes de voz
+3,GitHub Copilot / Cursor / Replit (código),Código
+4,Perplexity / You.com (pesquisa inteligente),Pesquisa
+5,Midjourney / DALL-E / Stable Diffusion (imagens),Imagens
+6,ElevenLabs / Suno / Udio (áudio e música),Áudio e música
+7,Runway / Pika / Sora (vídeo),Vídeo
+8,Notion AI / Grammarly / Jasper (escrita e produção textual),Escrita
+9,Outro,Outra ferramenta

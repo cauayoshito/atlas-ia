@@ -42,12 +42,10 @@ export type ImpactScore = 1 | 2 | 3 | 4 | 5;
 
 export interface SurveyRespondent {
   id: number;
-  submittedAt: string;
-  name: string;
+  /** Código anônimo estável (R001…R065). Nunca armazenamos nomes. */
+  respondentCode: string;
   ageBracket: AgeBracket;
   gender: Gender;
-  occupation: string;
-  location: string;
   startYear: number;
   firstTool: string;
   frequency: UsageFrequency;
@@ -121,9 +119,13 @@ export interface TermWeight {
   weight: number;
 }
 
+/**
+ * Citação de preocupação. Exibida sem código nem atributos do
+ * respondente, para que o texto livre não possa ser ligado a uma
+ * linha da tabela de respondentes.
+ */
 export interface ConcernQuote {
   id: number;
-  name: string;
   text: string;
   category: ConcernCategory;
 }
